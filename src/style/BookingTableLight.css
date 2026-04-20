@@ -1,0 +1,108 @@
+/* ===== Simple Clean Table (aligned + no overflow) ===== */
+.bt-wrap {
+  width: 100%;
+}
+
+.bt-header table,
+.bt-body table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* ✅ columns align */
+}
+
+/* Head */
+.bt-header table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.bt-thead th {
+  background: #ef4444;
+  color: white;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* มุมโค้ง */
+.bt-thead th:first-child {
+  border-radius: 12px 0 0 0;
+}
+
+.bt-thead th:last-child {
+  border-radius: 0 12px 0 0;
+}
+
+.bt-success th {
+  background: #22c55e;
+}
+.bt-danger th {
+  background: #ff3f3fab;
+}
+
+.bt-thead th:nth-child(4),
+.bt-thead th:nth-child(5) {
+  text-align: center;
+}
+
+/* Body wrapper */
+.bt-body {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: none;
+  border-radius: 0px 0px 14px 14px;
+}
+
+/* Cells */
+.bt-body td {
+  padding: 12px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Column widths */
+.bt-header th:nth-child(1),
+.bt-body td:nth-child(1) {
+  width: 38%;
+} /* Booking ID */
+.bt-header th:nth-child(2),
+.bt-body td:nth-child(2) {
+  width: 15%;
+} /* First name */
+.bt-header th:nth-child(3),
+.bt-body td:nth-child(3) {
+  width: 17%;
+} /* Last name */
+.bt-header th:nth-child(4),
+.bt-body td:nth-child(4) {
+  width: 18%;
+  text-align: center;
+} /* Date */
+.bt-header th:nth-child(5),
+.bt-body td:nth-child(5) {
+  width: 12%;
+  text-align: center;
+} /* Room */
+
+.bt-row:hover td {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.bt-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 18px 12px;
+}
+
+.bt-row-success td {
+  background: rgba(34, 197, 94, 0.04);
+}
+.bt-row-danger td {
+  background: rgba(239, 68, 68, 0.03);
+}

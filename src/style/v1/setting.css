@@ -1,0 +1,346 @@
+/* ====== GLOBAL SHELL: ไม่ให้เลื่อนทั้งหน้า ====== */
+.st-shell {
+  height: calc(100vh - 86px); /* ✅ ปรับ 86px ให้ใกล้ navbar จริงของคุณ */
+  overflow: hidden; /* ✅ กันไม่ให้ body/หน้าเลื่อน */
+}
+
+/* Page wrapper */
+.st-page {
+  height: 100%;
+  padding: 22px 22px 26px;
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow: hidden; /* ✅ ให้ scroll เกิดเฉพาะจุดที่เรากำหนด */
+}
+
+/* ====== TOP BAR ====== */
+.st-topbar {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.st-title h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+.st-title p {
+  margin: 6px 0 0;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+/* Search row */
+.st-search-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.2fr auto;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.07);
+}
+
+.st-field label {
+  display: block;
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.st-field input,
+.st-field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  outline: none;
+  background: #fff;
+}
+
+.st-field input:focus,
+.st-field select:focus {
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.st-actions {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  padding-bottom: 2px;
+}
+
+.st-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+.st-btn:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+.st-btn:active {
+  transform: translateY(1px);
+}
+
+.st-btn.primary {
+  font-weight: 600;
+  border-color: rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.1);
+}
+.st-btn.ghost {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* Error */
+.st-error {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.06);
+  font-size: 13px;
+}
+
+/* ====== GRID: 2 CARDS ====== */
+.st-grid {
+  height: calc(100% - 120px); /* ✅ กินพื้นที่ที่เหลือจาก topbar (ปรับได้) */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  overflow: hidden; /* ✅ กันหน้าเลื่อน */
+}
+
+/* Card */
+.st-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.st-card-head {
+  padding: 14px 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.st-card-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.st-sub {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ====== TABLE AREA: SCROLL เฉพาะตรงนี้ ====== */
+.st-table-wrap {
+  flex: 1; /* ✅ ให้ส่วนตารางยืด/หดตาม card */
+  overflow: auto; /* ✅ Scroll อยู่ในกรอบตาราง */
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ทำ scrollbar ให้เนียน */
+.st-table-wrap::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.st-table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+.st-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Table */
+.st-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 640px;
+}
+
+.st-table th,
+.st-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* ✅ หัวตาราง sticky เวลาสกอลล์ */
+.st-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* Hover row */
+.st-table tbody tr:hover td {
+  background: rgba(99, 102, 241, 0.045);
+}
+
+.st-col-actions {
+  width: 180px;
+}
+
+.st-actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.st-empty {
+  padding: 16px !important;
+  text-align: center;
+  opacity: 0.65;
+}
+
+.st-note {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pills (status) */
+.st-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.st-pill.available {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.st-pill.occupied {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+.st-pill.cleaning {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* Mini buttons */
+.st-mini {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #fff;
+  cursor: pointer;
+}
+.st-mini:hover {
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+
+.st-mini.danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+/* ====== FORM (ล่างสุดของ card) ====== */
+.st-form {
+  padding: 14px;
+}
+
+.st-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.st-form-head h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.st-link {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.7);
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.st-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.st-form-grid input,
+.st-form-grid select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  outline: none;
+}
+
+.st-form-grid input:focus,
+.st-form-grid select:focus {
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.st-form-grid .st-btn.primary {
+  grid-column: 1 / -1;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1100px) {
+  .st-topbar {
+    grid-template-columns: 1fr;
+  }
+  .st-search-row {
+    grid-template-columns: 1fr;
+  }
+  .st-actions {
+    justify-content: flex-start;
+  }
+  .st-grid {
+    height: calc(100% - 170px);
+  }
+}
+
+@media (max-width: 920px) {
+  .st-grid {
+    grid-template-columns: 1fr;
+    height: calc(100% - 170px);
+  }
+  .st-table {
+    min-width: 560px;
+  }
+}

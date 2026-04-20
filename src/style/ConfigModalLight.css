@@ -1,0 +1,91 @@
+/* Light modal */
+.cml-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.45);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 9999;
+}
+
+.cml-card{
+  width: min(520px, 100%);
+  background: white;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(15,23,42,0.18);
+  overflow: hidden;
+}
+
+.cml-head{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.cml-title{
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.cml-x{
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(124,58,237,0.08);
+  cursor: pointer;
+}
+
+.cml-body{ padding: 14px 16px; }
+.cml-row{
+  display:grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  align-items:center;
+  padding: 10px 0;
+}
+.cml-row label{ color: #64748b; font-weight: 800; font-size: 13px; }
+.cml-row select{
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 14px;
+  padding: 10px 12px;
+  outline: none;
+  background: white;
+}
+
+.cml-hint{
+  margin-top: 10px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.cml-actions{
+  display:flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.cml-btn{
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.cml-primary{
+  background: linear-gradient(135deg, #7c3aed 0%, #38bdf8 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.cml-ghost{
+  background: rgba(15,23,42,0.04);
+  color: #0f172a;
+}

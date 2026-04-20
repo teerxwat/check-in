@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: Inter, system-ui;
+}
+
+.page {
+  max-width: 1500px;
+  margin: auto;
+  padding: 30px;
+}

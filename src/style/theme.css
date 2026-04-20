@@ -1,0 +1,24 @@
+:root {
+  /* ===== Base ===== */
+  --bg-main: #f7f4ef; /* ครีมพื้นหลัง */
+  --bg-card: #ffffff; /* การ์ด */
+  --bg-soft: #f1efe9;
+
+  --text-main: #111111; /* ดำ */
+  --text-muted: #6b7280;
+
+  --border: #e7e5df;
+
+  /* ===== Accent ===== */
+  --green: #16a34a;
+  --green-soft: #dcfce7;
+
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+
+  --black: #111;
+  --cream: #f7f4ef;
+
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  --radius: 16px;
+}

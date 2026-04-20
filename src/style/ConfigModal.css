@@ -1,0 +1,106 @@
+/* Config Modal */
+.cm-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 9999;
+}
+
+.cm-card{
+  width: min(520px, 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+  color: rgba(255,255,255,0.92);
+  overflow: hidden;
+}
+
+.cm-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.cm-title{
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.cm-x{
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.92);
+  border-radius: 12px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.cm-body{
+  padding: 14px;
+}
+
+.cm-row{
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.cm-row label{
+  color: rgba(255,255,255,0.70);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cm-row select{
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.92);
+  padding: 10px 12px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.cm-hint{
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.60);
+}
+
+.cm-actions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+.cm-btn{
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.cm-btn-primary{
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  color: white;
+  border-color: rgba(16,185,129,0.35);
+}
+
+.cm-btn-ghost{
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.92);
+}

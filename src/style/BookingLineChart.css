@@ -1,0 +1,57 @@
+/* BookingLineChart */
+.blcWrap{
+  width: 98%;
+  height: 300px;
+  position: relative;
+}
+
+.blcChart{
+  width: 100%;
+  height: 300px;
+}
+
+.blcError{
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255, 100, 120, 0.10);
+  color: rgba(255,255,255,0.88);
+}
+
+.blcTooltip{
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(99, 102, 241, 0.18);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.blcTooltipTitle{
+  font-size: 12px;
+  font-weight: 800;
+  color: #64748b;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.blcTooltipRow{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.blcDot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.blcDotA{ background: #22c55e; }
+.blcDotB{ background: #ef4444; }

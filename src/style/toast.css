@@ -1,0 +1,307 @@
+/* ====================================== */
+/* ðŸ”” TOAST NOTIFICATIONS - SOFT LUXURY */
+/* Matching HoTel Design Theme */
+/* ====================================== */
+
+/* Toast Container */
+.toast-container {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+}
+
+/* Individual Toast - Soft Theme */
+.toast {
+  min-width: 340px;
+  max-width: 440px;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 40px rgba(124, 124, 232, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: start;
+  gap: 16px;
+  pointer-events: all;
+  position: relative;
+  overflow: hidden;
+  animation: toastSlideIn 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(120%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.toast.exit {
+  animation: toastSlideOut 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(120%) scale(0.85);
+  }
+}
+
+/* Progress Bar - Soft Theme */
+.toast::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--toast-gradient);
+  transform-origin: left;
+  animation: toastProgress var(--toast-duration, 2600ms) linear forwards;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Toast Icon - Soft Bounce */
+.toast-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  animation: iconPop 0.55s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s both;
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes iconPop {
+  0% {
+    transform: scale(0) rotate(-180deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Toast Content */
+.toast-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.toast-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+
+.toast-detail {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Close Button - Soft Theme */
+.toast-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: all var(--transition-base);
+  font-size: 20px;
+  line-height: 1;
+  margin: -4px -4px 0 0;
+}
+
+.toast-close:hover {
+  background: rgba(124, 124, 232, 0.1);
+  color: var(--color-primary);
+  transform: rotate(90deg) scale(1.1);
+}
+
+.toast-close:active {
+  transform: rotate(90deg) scale(0.95);
+}
+
+/* ====== TOAST VARIANTS - SOFT PALETTE ====== */
+
+/* Success Toast */
+.toast.success {
+  --toast-gradient: linear-gradient(
+    90deg,
+    rgba(125, 211, 192, 0.8),
+    rgba(125, 211, 192, 0.5)
+  );
+  border-left: 4px solid rgba(125, 211, 192, 0.8);
+}
+
+.toast.success .toast-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(125, 211, 192, 0.2),
+    rgba(125, 211, 192, 0.35)
+  );
+  color: #2d8a7a;
+  border: 2px solid rgba(125, 211, 192, 0.4);
+}
+
+/* Error Toast */
+.toast.error {
+  --toast-gradient: linear-gradient(
+    90deg,
+    rgba(240, 184, 200, 0.8),
+    rgba(240, 184, 200, 0.5)
+  );
+  border-left: 4px solid rgba(240, 184, 200, 0.8);
+}
+
+.toast.error .toast-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(240, 184, 200, 0.2),
+    rgba(240, 184, 200, 0.35)
+  );
+  color: #c17490;
+  border: 2px solid rgba(240, 184, 200, 0.4);
+}
+
+/* Warning Toast */
+.toast.warning {
+  --toast-gradient: linear-gradient(
+    90deg,
+    rgba(245, 216, 168, 0.8),
+    rgba(245, 216, 168, 0.5)
+  );
+  border-left: 4px solid rgba(245, 216, 168, 0.8);
+}
+
+.toast.warning .toast-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 216, 168, 0.2),
+    rgba(245, 216, 168, 0.35)
+  );
+  color: #c99550;
+  border: 2px solid rgba(245, 216, 168, 0.4);
+}
+
+/* Info Toast */
+.toast.info {
+  --toast-gradient: linear-gradient(
+    90deg,
+    rgba(124, 124, 232, 0.8),
+    rgba(124, 124, 232, 0.5)
+  );
+  border-left: 4px solid rgba(124, 124, 232, 0.8);
+}
+
+.toast.info .toast-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(124, 124, 232, 0.2),
+    rgba(124, 124, 232, 0.35)
+  );
+  color: var(--color-primary-dark);
+  border: 2px solid rgba(124, 124, 232, 0.4);
+}
+
+/* ====== TOAST ICONS ====== */
+.toast.success .toast-icon::before {
+  content: "âœ“";
+}
+
+.toast.error .toast-icon::before {
+  content: "âœ•";
+}
+
+.toast.warning .toast-icon::before {
+  content: "!";
+}
+
+.toast.info .toast-icon::before {
+  content: "i";
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 640px) {
+  .toast-container {
+    top: 20px;
+    right: 20px;
+    left: 20px;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+}
+
+/* ====== ACCESSIBILITY ====== */
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast-icon,
+  .toast::before {
+    animation: none;
+  }
+
+  .toast {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ====== TOAST HOVER EFFECT ====== */
+.toast:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    var(--shadow-xl),
+    0 0 50px rgba(124, 124, 232, 0.2);
+}
+
+.toast:hover::before {
+  animation-play-state: paused;
+}
